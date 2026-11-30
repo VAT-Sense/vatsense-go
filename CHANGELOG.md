@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/VAT-Sense/vatsense-go/compare/v0.4.1...v0.5.0) (2026-11-30)
+
+
+### Features
+
+* confirmations lookup and confirmation_number on validate ([#10](https://github.com/VAT-Sense/vatsense-go/issues/10)) ([c320255](https://github.com/VAT-Sense/vatsense-go/commit/c320255e897559eaa959e73b58049cc772ddf38a))
+
 ## [0.4.1](https://github.com/VAT-Sense/vatsense-go/compare/v0.4.0...v0.4.1) (2026-11-30)
 
 
