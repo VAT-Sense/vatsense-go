@@ -109,13 +109,24 @@ func TestBatchActionsCallTheirPaths(t *testing.T) {
 }
 
 func TestBatchResultsParse(t *testing.T) {
-	client, _ := newCaptureClient(`{"success":true,"code":200,"data":{"data":[{"row":1,"vat_number":"GB288305674","result":"valid","confirmation_number":null}],"has_more":true,"next_after":1}}`)
+	client, _ := newCaptureClient(`{"success":true,"code":200,"data":{"object":"list","results":[{"row":1,"vat_number":"GB288305674","result":"valid","confirmation_number":null}],"has_more":true,"next_after":1}}`)
 	res, err := client.Batches.Results(context.TODO(), "01JM0000000000000000000000", vatsense.BatchResultsParams{})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !res.Data.HasMore || res.Data.NextAfter != 1 || res.Data.Data[0].Result != "valid" {
+	if !res.Data.HasMore || res.Data.NextAfter != 1 || res.Data.Results[0].Result != "valid" {
 		t.Fatalf("results: %+v", res.Data)
+	}
+}
+
+func TestBatchListParse(t *testing.T) {
+	client, _ := newCaptureClient(`{"success":true,"code":200,"data":{"object":"list","batches":[` + testBatch + `],"page":1,"limit":25,"total":1,"has_more":false}}`)
+	res, err := client.Batches.List(context.TODO(), vatsense.BatchListParams{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Data.Batches) != 1 || res.Data.Batches[0].ID != "01JM0000000000000000000000" || res.Data.Total != 1 {
+		t.Fatalf("list: %+v", res.Data)
 	}
 }
 

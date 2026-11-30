@@ -415,14 +415,18 @@ func (r *BatchListResponse) UnmarshalJSON(data []byte) error {
 }
 
 type BatchListResponseData struct {
-	Data    []Batch `json:"data"`
+	// The batches on this page, newest first.
+	Batches []Batch `json:"batches"`
 	HasMore bool    `json:"has_more"`
 	Limit   int64   `json:"limit"`
-	Page    int64   `json:"page"`
-	Total   int64   `json:"total"`
+	// Always `list`.
+	Object string `json:"object"`
+	Page   int64  `json:"page"`
+	Total  int64  `json:"total"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		Data        respjson.Field
+		Batches     respjson.Field
+		Object      respjson.Field
 		HasMore     respjson.Field
 		Limit       respjson.Field
 		Page        respjson.Field
@@ -459,13 +463,17 @@ func (r *BatchResultsResponse) UnmarshalJSON(data []byte) error {
 }
 
 type BatchResultsResponseData struct {
-	Data    []BatchResult `json:"data"`
+	// The checked rows, in row order.
+	Results []BatchResult `json:"results"`
 	HasMore bool          `json:"has_more"`
 	// Pass as `After` for the next page while `HasMore` is true.
 	NextAfter int64 `json:"next_after" api:"nullable"`
+	// Always `list`.
+	Object string `json:"object"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		Data        respjson.Field
+		Results     respjson.Field
+		Object      respjson.Field
 		HasMore     respjson.Field
 		NextAfter   respjson.Field
 		ExtraFields map[string]respjson.Field
