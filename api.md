@@ -157,4 +157,4 @@ Response types:
 
 Methods:
 
-- <code title="get /confirmations/{confirmation_number}">client.Confirmations.<a href="https://pkg.go.dev/github.com/VAT-Sense/vatsense-go#ConfirmationService.Get">Get</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, confirmationNumber <a href="https://pkg.go.dev/builtin#string">string</a>) (\*<a href="https://pkg.go.dev/github.com/VAT-Sense/vatsense-go">vatsense</a>.<a href="https://pkg.go.dev/github.com/VAT-Sense/vatsense-go#ConfirmationResponse">ConfirmationResponse</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>
+- <code title="get /confirmations/{confirmation_number}">client.Confirmations.Get(ctx, confirmationNumber string) (\*vatsense.ConfirmationResponse, error)</code>
