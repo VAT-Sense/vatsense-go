@@ -75,6 +75,27 @@ fmt.Println(response.Data.ConsultationNumber)
 
 If you would rather have an answer than wait for a consultation number when VIES is down, set `ConsultationOptional: vatsense.Bool(true)`. Where a national register can confirm the number, you get the answer with no consultation number instead of the `412`.
 
+### Confirmation numbers
+
+Answered checks can carry a confirmation number: VAT Sense's signed, dated record of the check. Your account's request defaults decide whether you get one; set `ConfirmationNumber` to choose for one request. Look a record up later, free:
+
+```go
+answer, err := client.Validate.Check(ctx, vatsense.ValidateCheckParams{
+	VatNumber:          vatsense.String("DE100000016"),
+	ConfirmationNumber: vatsense.Bool(true),
+})
+if err != nil {
+	panic(err)
+}
+
+record, err := client.Confirmations.Get(ctx, answer.Data.ConfirmationNumber)
+if err != nil {
+	panic(err)
+}
+fmt.Println(record.Data.Valid, record.Data.SourceAnsweredAt)
+fmt.Println(record.Data.Intact) // true while the record still matches its signature
+```
+
 ### Check many numbers at once (batches)
 
 A batch checks a list of VAT numbers, as the dashboard's bulk validator does with a file. Batch calls are free and each number checked counts as one request. With a test key the batch is answered from the test numbers and costs nothing.
@@ -260,6 +281,7 @@ response, err := client.Validate.Check(
 | `client.Countries`   | Country data and province lookups                |
 | `client.Currency`    | Exchange rates and currency conversion           |
 | `client.Batches`     | Check many VAT numbers in one batch              |
+| `client.Confirmations` | Look up the record behind a confirmation number |
 | `client.Invoice`     | Create and manage VAT-compliant invoices         |
 | `client.Usage`       | Check your API usage                             |
 
