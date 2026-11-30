@@ -108,7 +108,7 @@ for {
 	if err != nil {
 		return err
 	}
-	for _, row := range page.Data.Data {
+	for _, row := range page.Data.Results {
 		fmt.Println(row.VatNumber, row.Result, row.CompanyName)
 	}
 	if !page.Data.HasMore {
