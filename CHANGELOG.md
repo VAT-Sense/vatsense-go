@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/VAT-Sense/vatsense-go/compare/v0.4.0...v0.4.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **batches:** read list rows from batches and result rows from results ([#8](https://github.com/VAT-Sense/vatsense-go/issues/8)) ([d6e2967](https://github.com/VAT-Sense/vatsense-go/commit/d6e2967a53d24af34114878e0fb7dfb3892df28b))
+
 ## [0.4.0](https://github.com/VAT-Sense/vatsense-go/compare/v0.3.0...v0.4.0) (2026-11-22)
 
 
