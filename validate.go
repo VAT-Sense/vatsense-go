@@ -256,6 +256,10 @@ func (r *ValidateCheckResponseDataCompanyEoriValidationCompany) UnmarshalJSON(da
 }
 
 type ValidateCheckParams struct {
+	// Set to true to include a confirmation number in this answer, or false to leave
+	// it out, whatever your account's request defaults say. Leave it unset to follow
+	// the defaults.
+	ConfirmationNumber param.Opt[bool] `query:"confirmation_number,omitzero" json:"-"`
 	// Set to true with RequesterVatNumber if you would rather have an answer than
 	// wait for a consultation number. When VIES cannot answer for the number's
 	// country and that country has a national register fallback, the answer comes

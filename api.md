@@ -147,3 +147,14 @@ Methods:
 
 - <code>vatsense.VerifyWebhookSignature(payload []byte, header string, secret string, opts ...vatsense.WebhookOptions) error</code>
 - <code>vatsense.ConstructWebhookEvent(payload []byte, header string, secret string, opts ...vatsense.WebhookOptions) (\*vatsense.WebhookEvent, error)</code>
+
+# Confirmations
+
+Response types:
+
+- <a href="https://pkg.go.dev/github.com/VAT-Sense/vatsense-go">vatsense</a>.<a href="https://pkg.go.dev/github.com/VAT-Sense/vatsense-go#Confirmation">Confirmation</a>
+- <a href="https://pkg.go.dev/github.com/VAT-Sense/vatsense-go">vatsense</a>.<a href="https://pkg.go.dev/github.com/VAT-Sense/vatsense-go#ConfirmationResponse">ConfirmationResponse</a>
+
+Methods:
+
+- <code title="get /confirmations/{confirmation_number}">client.Confirmations.<a href="https://pkg.go.dev/github.com/VAT-Sense/vatsense-go#ConfirmationService.Get">Get</a>(ctx <a href="https://pkg.go.dev/context">context</a>.<a href="https://pkg.go.dev/context#Context">Context</a>, confirmationNumber <a href="https://pkg.go.dev/builtin#string">string</a>) (\*<a href="https://pkg.go.dev/github.com/VAT-Sense/vatsense-go">vatsense</a>.<a href="https://pkg.go.dev/github.com/VAT-Sense/vatsense-go#ConfirmationResponse">ConfirmationResponse</a>, <a href="https://pkg.go.dev/builtin#error">error</a>)</code>

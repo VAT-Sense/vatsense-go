@@ -175,6 +175,34 @@ func TestValidateConsultationOptionalAndConfirmationNumber(t *testing.T) {
 	}
 }
 
+func TestValidateSendsConfirmationNumber(t *testing.T) {
+	client, capture := newCaptureClient(`{"success":true,"code":200,"data":{"valid":true,"confirmation_number":"VS-TEST-5DBG-PYSH-WD3E"}}`)
+	_, err := client.Validate.Check(context.TODO(), vatsense.ValidateCheckParams{
+		VatNumber:          vatsense.String("DE100000016"),
+		ConfirmationNumber: vatsense.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := capture.requests[0].URL.Query().Get("confirmation_number"); got != "true" {
+		t.Fatalf("confirmation_number: got %q", got)
+	}
+}
+
+func TestConfirmationsGetReadsTheRecord(t *testing.T) {
+	client, capture := newCaptureClient(`{"success":true,"code":200,"data":{"confirmation_number":"VS-TEST-5DBG-PYSH-WD3E","test":true,"kind":"vat","number":"DE100000016","valid":true,"consultation_number":null,"source":"vies","format":2,"intact":true}}`)
+	res, err := client.Confirmations.Get(context.TODO(), "VS-TEST-5DBG-PYSH-WD3E")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := capture.requests[0].URL.Path; got != "/confirmations/VS-TEST-5DBG-PYSH-WD3E" {
+		t.Fatalf("path: got %q", got)
+	}
+	if res.Data.Number != "DE100000016" || !res.Data.Valid || !res.Data.Intact || res.Data.Format != 2 {
+		t.Fatalf("record: %+v", res.Data)
+	}
+}
+
 const webhookSecret = "whsec_test_secret"
 const webhookPayload = `{"id":"evt_1","type":"batch.completed","created":1793365200,"livemode":true,"data":{"object":{"object":"batch","id":"01JM0000000000000000000000"}}}`
 

@@ -34,6 +34,8 @@ type Client struct {
 	Sandbox SandboxService
 	// Bulk validation: check many VAT numbers in one batch
 	Batches BatchService
+	// Confirmation numbers: the signed record behind each answered check
+	Confirmations ConfirmationService
 }
 
 // DefaultClientOptions read from the environment (VAT_SENSE_USERNAME,
@@ -78,6 +80,7 @@ func NewClient(opts ...option.RequestOption) (r Client) {
 	r.Usage = NewUsageService(opts...)
 	r.Sandbox = NewSandboxService(opts...)
 	r.Batches = NewBatchService(opts...)
+	r.Confirmations = NewConfirmationService(opts...)
 
 	return
 }
